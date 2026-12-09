@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khao Pio Aish Karo</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+
+<style>
+:root {
+--bg:#0b0907;
+--g1:#f6e3a1;
+--g2:#c9972b;
+--g3:#8a5f10;
+--ink:#f4ead2;
+--c1:#5c0f1a;
+--c2:#2e060c;
+}
+
+* { box-sizing:border-box; }
+
+html,body {
+height:100%;
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font-family:'Cinzel',Georgia,serif;
+overflow:hidden;
+}
+
+#stage {
+position:relative;
+height:100%;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+background:radial-gradient(ellipse at 50% 45%,#2a2012 0%,#0b0907 68%);
+}
+
+
+/* HOTEL OWNER PHOTO BACKGROUND */
+#photoBg {
+ position:absolute;
+ inset:0;
+ z-index:0;
+ background-image:url("bg.png");
+ background-size:cover;
+ background-position:center 25%;
+ background-repeat:no-repeat;
+ transform:scale(1.02);
+}
+#photoBg::after {
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+   linear-gradient(180deg,rgba(8,5,3,.42),rgba(8,5,3,.30) 45%,rgba(8,5,3,.72)),
+   radial-gradient(ellipse at center,transparent 25%,rgba(0,0,0,.38) 100%);
+}
+
+#rays {
+position:absolute;
+left:50%;
+top:48%;
+width:200vmax;
+height:200vmax;
+margin:-100vmax 0 0 -100vmax;
+opacity:0;
+transition:opacity 2.5s;
+animation:spin 50s linear infinite;
+background:repeating-conic-gradient(rgba(246,227,161,.13) 0 5deg,transparent 5deg 18deg);
+-webkit-mask:radial-gradient(circle,#000 0,transparent 22%);
+mask:radial-gradient(circle,#000 0,transparent 22%);
+}
+
+@keyframes spin { to { transform:rotate(360deg); } }
+
+#spot {
+position:absolute;
+inset:0;
+opacity:0;
+transition:opacity 2s;
+background:radial-gradient(circle at 50% 48%,rgba(246,227,161,.3),transparent 48%);
+}
+
+#stage.on #rays,#stage.on #spot { opacity:1; }
+
+canvas {
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:4;
+}
+
+#frame {
+position:absolute;
+inset:3vmin;
+width:calc(100% - 6vmin);
+height:calc(100% - 6vmin);
+z-index:3;
+}
+
+#frame rect {
+fill:none;
+stroke:var(--g2);
+stroke-width:1.5;
+vector-effect:non-scaling-stroke;
+stroke-dasharray:1;
+stroke-dashoffset:1;
+transition:stroke-dashoffset 3.5s ease-in-out;
+}
+
+#frame rect+rect {
+stroke:var(--g1);
+opacity:.5;
+stroke-width:1;
+}
+
+#stage.frame #frame rect { stroke-dashoffset:0; }
+
+#content {
+position:relative;
+z-index:2;
+text-align:center;
+padding:0 6vw;
+}
+
+.intro {
+font-size:clamp(.7rem,2.2vw,1rem);
+letter-spacing:.6em;
+color:var(--g2);
+text-transform:uppercase;
+opacity:0;
+transform:translateY(12px);
+}
+
+.name {
+margin:.45em 0;
+font-weight:700;
+font-size:clamp(2.2rem,10vw,6rem);
+line-height:1.1;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:0 .45em;
+perspective:600px;
+}
+
+.word { display:inline-flex; }
+
+.ch {
+display:inline-block;
+opacity:0;
+filter:blur(16px);
+transform:translateY(50px) scale(1.7) rotateX(70deg);
+letter-spacing:.06em;
+background:linear-gradient(110deg,var(--g3) 20%,var(--g1) 45%,#fff8dc 50%,var(--g1) 55%,var(--g3) 80%);
+background-size:300% 100%;
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+-webkit-text-fill-color:transparent;
+}
+
+.ch.show {
+animation:in 1.2s cubic-bezier(.2,.8,.2,1) forwards,shine 3.5s linear 1.3s infinite;
+}
+
+@keyframes in { to { opacity:1;filter:blur(0);transform:none; } }
+@keyframes shine { from { background-position:100% 0; } to { background-position:-100% 0; } }
+
+.line {
+height:2px;
+width:0;
+margin:0 auto;
+background:linear-gradient(90deg,transparent,var(--g1),transparent);
+transition:width 1.8s ease;
+}
+
+.line.show { width:min(70vw,540px); }
+
+.tag {
+font-family:'Cormorant Garamond',Georgia,serif;
+font-style:italic;
+font-size:clamp(1.1rem,4vw,2rem);
+margin-top:.9em;
+opacity:0;
+letter-spacing:.25em;
+transition:opacity 1.8s,letter-spacing 2.5s;
+}
+
+.tag.show,.intro.show {
+opacity:1;
+transform:none;
+transition:opacity 1.8s,transform 1.8s,letter-spacing 2.5s;
+}
+
+.tag.show { letter-spacing:.06em; }
+
+.cur {
+position:absolute;
+top:0;
+bottom:0;
+width:51%;
+z-index:5;
+transition:transform 2.6s cubic-bezier(.7,0,.2,1);
+background:repeating-linear-gradient(90deg,var(--c1) 0 28px,var(--c2) 28px 46px,var(--c1) 46px 70px);
+}
+
+#cl { left:0;box-shadow:inset -14px 0 34px rgba(0,0,0,.65); }
+#cr { right:0;box-shadow:inset 14px 0 34px rgba(0,0,0,.65); }
+
+#stage.open #cl { transform:translateX(-102%); }
+#stage.open #cr { transform:translateX(102%); }
+
+#cd {
+position:absolute;
+inset:0;
+z-index:8;
+display:none;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+pointer-events:none;
+}
+
+#cd.show { display:flex; }
+
+#cd small {
+font-size:clamp(.7rem,2.4vw,1rem);
+letter-spacing:.5em;
+text-transform:uppercase;
+margin-bottom:1.2em;
+text-shadow:0 2px 10px #000;
+}
+
+.rw {
+position:relative;
+width:min(58vw,280px);
+aspect-ratio:1;
+}
+
+.rw svg {
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+transform:rotate(-90deg);
+}
+
+.rw circle { fill:none;stroke-width:3; }
+.rw .bg { stroke:rgba(246,227,161,.2); }
+
+.rw .fg {
+stroke:var(--g1);
+stroke-linecap:round;
+stroke-dasharray:628;
+stroke-dashoffset:628;
+filter:drop-shadow(0 0 8px var(--g1));
+}
+
+.rw .fg.go { animation:ring 1s linear forwards; }
+
+@keyframes ring {
+from { stroke-dashoffset:628; }
+to { stroke-dashoffset:0; }
+}
+
+#cdn {
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:700;
+font-size:clamp(4rem,22vw,9rem);
+color:var(--g1);
+text-shadow:0 0 40px rgba(246,227,161,.7);
+}
+
+#cdn.pulse { animation:pulse 1s ease-out; }
+
+@keyframes pulse {
+0% { transform:scale(1.6);opacity:0; }
+25% { opacity:1; }
+100% { transform:scale(1); }
+}
+
+#start {
+position:absolute;
+z-index:9;
+left:50%;
+top:50%;
+width:170px;
+height:170px;
+margin:-85px 0 0 -85px;
+border-radius:50%;
+border:2px solid var(--g1);
+background:radial-gradient(circle,rgba(246,227,161,.18),rgba(0,0,0,.45));
+color:var(--g1);
+font:700 .95rem 'Cinzel',Georgia,serif;
+letter-spacing:.25em;
+cursor:pointer;
+animation:glow 2.2s ease-in-out infinite;
+transition:opacity .6s,transform .6s;
+}
+
+#start.gone {
+opacity:0;
+transform:scale(1.6);
+pointer-events:none;
+}
+
+@keyframes glow {
+0%,100% { box-shadow:0 0 15px rgba(246,227,161,.35),0 0 0 0 rgba(246,227,161,.4); }
+50% { box-shadow:0 0 45px rgba(246,227,161,.8),0 0 0 22px rgba(246,227,161,0); }
+}
+
+#re {
+position:absolute;
+z-index:6;
+bottom:calc(14px + env(safe-area-inset-bottom,0px));
+left:50%;
+transform:translateX(-50%);
+background:none;
+border:0;
+color:var(--g2);
+font:inherit;
+letter-spacing:.3em;
+font-size:.75rem;
+cursor:pointer;
+opacity:0;
+pointer-events:none;
+transition:opacity 1s;
+}
+
+#re.show { opacity:.6;pointer-events:auto; }
+
+</style>
+</head>
+
+<body>
+
+<div id="stage">
+
+<!-- Hotel owner photo background; keep bg.png beside this HTML file -->
+<div id="photoBg" aria-hidden="true"></div>
+
+<div id="rays"></div>
+<div id="spot"></div>
+
+<svg id="frame" viewBox="0 0 100 100" preserveAspectRatio="none">
+<rect x="0" y="0" width="100" height="100" pathLength="1"/>
+<rect x="1.2" y="1.2" width="97.6" height="97.6" pathLength="1"/>
+</svg>
+
+<canvas id="fx"></canvas>
+
+<div id="content">
+<div class="intro" id="intro"></div>
+<div class="name" id="name"></div>
+<div class="line" id="line"></div>
+<div class="tag" id="tag"></div>
+</div>
+
+<div class="cur" id="cl"></div>
+<div class="cur" id="cr"></div>
+
+<div id="cd">
+<small>Grand reveal in</small>
+<div class="rw">
+<svg viewBox="0 0 220 220">
+<circle class="bg" cx="110" cy="110" r="100"/>
+<circle class="fg" id="ring" cx="110" cy="110" r="100"/>
+</svg>
+<div id="cdn"></div>
+</div>
+</div>
+
+<button id="start">TAP TO START</button>
+<button id="re">&#8635; REPLAY</button>
+
+<!-- Background MP3 music -->
+<audio id="bgMusic" src="ino.mp3" preload="auto" loop></audio>
+
+</div>
+
+<script>
+
+/* ===== EDIT YOUR SETTINGS HERE ===== */
+
+const CONFIG = {
+name:'Khao Pio Aish Karo',
+tagline:'Eat. Enjoy. Celebrate. Repeat.',
+intro:'Proudly Introducing',
+countdown:10,
+sound:true,
+musicVolume:1
+};
+
+/* ==================================== */
+
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const cv = $('fx');
+const ctx = cv.getContext('2d');
+
+let parts = [];
+let timers = [];
+let ac = null;
+
+const later = (f,t) => timers.push(setTimeout(f,t));
+
+function size() {
+const r = cv.getBoundingClientRect();
+const d = window.devicePixelRatio || 1;
+cv.width = r.width*d;
+cv.height = r.height*d;
+ctx.setTransform(d,0,0,d,0,0);
+}
+
+addEventListener('resize',size);
+size();
+
+/* AUDIO EFFECTS */
+
+function tone(f,d,v,t0) {
+if(!CONFIG.sound || !ac) return;
+
+try {
+const o = ac.createOscillator();
+const g = ac.createGain();
+const t = ac.currentTime+(t0||0);
+
+o.type='sine';
+o.frequency.value=f;
+g.gain.setValueAtTime(v||.15,t);
+g.gain.exponentialRampToValueAtTime(.001,t+d);
+o.connect(g);
+g.connect(ac.destination);
+o.start(t);
+o.stop(t+d);
+} catch(e) {}
+}
+
+function chime() {
+[523,659,784,1046,1318].forEach((f,i)=>tone(f,1.6,.12,i*.12));
+}
+
+/* BACKGROUND MUSIC */
+
+function playMusic() {
+const music = $('bgMusic');
+
+music.volume = CONFIG.musicVolume;
+
+music.play().catch(err => {
+console.log('Music playback failed:',err);
+});
+}
+
+function burst(n,x,y) {
+const c = COLORS[Math.floor(Math.random()*COLORS.length)];
+
+for(let i=0;i<n;i++) {
+const a=Math.random()*6.283;
+const s=Math.random()*6+1.5;
+
+parts.push({
+x,y,
+vx:Math.cos(a)*s,
+vy:Math.sin(a)*s-1,
+life:1,
+r:Math.random()*2.2+.7,
+c
+});
+}
+}
+
+const COLORS = ['#f6e3a1','#ffd36b','#ff8fa3','#fff8dc','#c9972b'];
+
+function fireworks() {
+const w=cv.clientWidth;
+const h=cv.clientHeight;
+
+for(let i=0;i<7;i++) {
+later(()=>{
+burst(70,w*(.15+Math.random()*.7),h*(.15+Math.random()*.45));
+tone(180+Math.random()*120,.25,.05);
+},i*450);
+}
+}
+
+function loop() {
+const w=cv.clientWidth;
+const h=cv.clientHeight;
+
+ctx.clearRect(0,0,w,h);
+
+if(stage.classList.contains('on') && Math.random()<.3) {
+parts.push({
+x:Math.random()*w,
+y:h+5,
+vx:(Math.random()-.5)*.4,
+vy:-Math.random()*1.2-.3,
+life:1,
+r:Math.random()*1.6+.4,
+c:'#f6e3a1',
+slow:1
+});
+}
+
+parts=parts.filter(p=>p.life>0);
+
+for(const p of parts) {
+p.x+=p.vx;
+p.y+=p.vy;
+
+if(!p.slow) {
+p.vy+=.06;
+p.vx*=.985;
+}
+
+p.life-=p.slow?.004:.011;
+
+ctx.globalAlpha=Math.max(p.life,0);
+ctx.fillStyle=p.c;
+ctx.shadowColor=p.c;
+ctx.shadowBlur=9;
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,6.283);
+ctx.fill();
+}
+
+requestAnimationFrame(loop);
+}
+
+loop();
+
+function tick(k) {
+const n=$('cdn');
+const r=$('ring');
+
+n.textContent=k;
+n.classList.remove('pulse');
+r.classList.remove('go');
+
+void n.offsetWidth;
+
+n.classList.add('pulse');
+r.classList.add('go');
+
+tone(k<=3?880:660,.15,.14);
+}
+
+/* MAIN REVEAL */
+
+function play() {
+
+if(!ac && CONFIG.sound) {
+try {
+ac = new (window.AudioContext || window.webkitAudioContext)();
+} catch(e) {}
+}
+
+if(ac && ac.state === 'suspended') {
+ac.resume();
+}
+
+/* START MP3 AUTOMATICALLY */
+
+const music = $('bgMusic');
+music.currentTime = 0;
+music.volume = CONFIG.musicVolume;
+playMusic();
+
+/* RESET ANIMATION */
+
+timers.forEach(clearTimeout);
+timers=[];
+parts=[];
+
+stage.className='';
+$('cd').classList.remove('show');
+$('re').classList.remove('show');
+
+$('start').classList.add('gone');
+
+const box=$('name');
+box.innerHTML='';
+
+CONFIG.name.split(' ').forEach(wd=>{
+const s=document.createElement('span');
+s.className='word';
+
+[...wd].forEach(c=>{
+const e=document.createElement('span');
+e.className='ch';
+e.textContent=c;
+s.appendChild(e);
+});
+
+box.appendChild(s);
+});
+
+$('intro').textContent=CONFIG.intro;
+$('tag').textContent=CONFIG.tagline;
+
+['intro','line','tag'].forEach(i=>{
+$(i).classList.remove('show');
+});
+
+void stage.offsetWidth;
+
+const N=Math.max(0,CONFIG.countdown|0);
+const D=N>0?N*1000+500:300;
+
+if(N>0) {
+$('cd').classList.add('show');
+tick(N);
+
+for(let i=1;i<=N;i++) {
+later(()=>{
+if(i<N) tick(N-i);
+else $('cd').classList.remove('show');
+},i*1000);
+}
+}
+
+later(()=>stage.classList.add('open'),D);
+later(()=>stage.classList.add('on','frame'),D+1000);
+later(()=>$('intro').classList.add('show'),D+1900);
+
+const chs=[...box.querySelectorAll('.ch')];
+
+chs.forEach((c,i)=>{
+later(()=>{
+c.classList.add('show');
+tone(1000+i*40,.2,.04);
+},D+2700+i*130);
+});
+
+const end=D+2700+chs.length*130+600;
+
+later(()=>{
+chime();
+
+burst(
+160,
+box.getBoundingClientRect().left+box.offsetWidth/2,
+box.getBoundingClientRect().top+box.offsetHeight/2
+);
+
+fireworks();
+
+},end);
+
+later(()=>$('line').classList.add('show'),end+200);
+later(()=>$('tag').classList.add('show'),end+900);
+later(()=>$('re').classList.add('show'),end+4500);
+
+}
+
+/* BUTTONS */
+
+$('start').onclick=play;
+$('re').onclick=play;
+
+</script>
+
+</body>
+</html>
