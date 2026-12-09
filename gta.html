@@ -1,0 +1,900 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khao Pio Aish Karo - Grand Opening</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Orbitron:wght@500;700;900&family=Russo+One&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#ff36b7;
+  --purple:#5414a3;
+  --orange:#ff8b24;
+  --yellow:#ffe66d;
+  --dark:#10051d;
+}
+
+* { box-sizing:border-box; }
+
+html,body {
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:var(--dark);
+  color:white;
+  font-family:'Orbitron',sans-serif;
+}
+
+#stage {
+  position:relative;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    linear-gradient(to bottom,
+      #16052c 0%,
+      #572080 27%,
+      #e33b9a 52%,
+      #ff812e 73%,
+      #180923 100%);
+}
+
+/* SUNSET */
+
+.sun {
+  position:absolute;
+  width:min(70vw,440px);
+  aspect-ratio:1;
+  border-radius:50%;
+  top:8%;
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(to bottom,#ffe99a,#ff9d42,#ff36a8);
+  box-shadow:0 0 70px #ff5a9d,0 0 140px #ff4c94;
+  overflow:hidden;
+}
+
+.sun:after {
+  content:"";
+  position:absolute;
+  inset:55% 0 0;
+  background:repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 9px,
+    #9b247b 10px,
+    #9b247b 14px
+  );
+}
+
+/* CITY */
+
+.city {
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:43%;
+  background:
+    linear-gradient(transparent,#140923 85%);
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-around;
+}
+
+.building {
+  position:relative;
+  background:#160c29;
+  width:10%;
+  height:65%;
+  border-top:3px solid #ff43ad;
+  box-shadow:0 0 20px #ff36b7;
+}
+
+.building:nth-child(2) { height:90%; }
+.building:nth-child(3) { height:55%; }
+.building:nth-child(4) { height:80%; }
+.building:nth-child(5) { height:48%; }
+.building:nth-child(6) { height:75%; }
+.building:nth-child(7) { height:58%; }
+
+.building:after {
+  content:"";
+  position:absolute;
+  inset:12px 8px;
+  background:repeating-linear-gradient(
+    to bottom,
+    #ffb94b 0px,
+    #ffb94b 3px,
+    transparent 3px,
+    transparent 17px
+  );
+  opacity:.65;
+}
+
+/* ROAD */
+
+.road {
+  position:absolute;
+  bottom:0;
+  height:17%;
+  width:100%;
+  background:linear-gradient(#24102d,#090611);
+  border-top:3px solid #ff3caa;
+  transform:perspective(250px) rotateX(10deg);
+}
+
+.road:after {
+  content:"";
+  position:absolute;
+  left:0;
+  top:50%;
+  width:100%;
+  border-top:3px dashed #ffb04a;
+}
+
+/* PALM TREES */
+
+.palm {
+  position:absolute;
+  bottom:13%;
+  width:120px;
+  height:260px;
+  z-index:2;
+}
+
+.palm.left { left:-12px; }
+.palm.right { right:-12px; transform:scaleX(-1); }
+
+.trunk {
+  position:absolute;
+  bottom:0;
+  left:50%;
+  width:13px;
+  height:190px;
+  background:linear-gradient(90deg,#33152a,#d45b49,#38132e);
+  transform:rotate(8deg);
+  transform-origin:bottom;
+}
+
+.leaves {
+  position:absolute;
+  top:5px;
+  left:50%;
+  width:130px;
+  height:100px;
+  transform:translateX(-50%);
+}
+
+.leaves span {
+  position:absolute;
+  bottom:0;
+  left:50%;
+  width:85px;
+  height:20px;
+  background:linear-gradient(#40e0b0,#086e65);
+  border-radius:100% 0;
+  transform-origin:left center;
+  box-shadow:0 0 12px #19d7b1;
+}
+
+.leaves span:nth-child(1) { transform:rotate(-155deg); }
+.leaves span:nth-child(2) { transform:rotate(-120deg); }
+.leaves span:nth-child(3) { transform:rotate(-85deg); }
+.leaves span:nth-child(4) { transform:rotate(-45deg); }
+.leaves span:nth-child(5) { transform:rotate(0deg); }
+
+/* NEON LIGHTS */
+
+.neon {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,transparent 20%,rgba(8,0,20,.55) 100%);
+}
+
+#rays {
+  position:absolute;
+  inset:-50%;
+  opacity:0;
+  background:repeating-conic-gradient(
+    rgba(255,255,255,.08) 0deg 4deg,
+    transparent 4deg 20deg
+  );
+  -webkit-mask:radial-gradient(circle,black,transparent 65%);
+  mask:radial-gradient(circle,black,transparent 65%);
+  animation:spin 45s linear infinite;
+}
+
+@keyframes spin { to { transform:rotate(360deg); } }
+
+#stage.on #rays { opacity:1; }
+
+/* CONTENT */
+
+#content {
+  position:relative;
+  z-index:4;
+  text-align:center;
+  padding:0 5vw;
+  width:100%;
+  margin-top:-5%;
+}
+
+.intro {
+  font-family:'Orbitron',sans-serif;
+  color:#fff;
+  font-size:clamp(10px,2.5vw,18px);
+  letter-spacing:.35em;
+  text-shadow:0 0 15px #ff36b7;
+  opacity:0;
+  transform:translateY(20px);
+  transition:1.5s;
+}
+
+.name {
+  font-family:'Permanent Marker',cursive;
+  font-size:clamp(2.5rem,11vw,7rem);
+  line-height:1.15;
+  margin:20px 0;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:0 .3em;
+  perspective:700px;
+  filter:drop-shadow(5px 7px 0 #4c126e);
+}
+
+.word { display:inline-flex; }
+
+.ch {
+  opacity:0;
+  display:inline-block;
+  color:#fff;
+  -webkit-text-stroke:1px #ffb2e6;
+  text-shadow:3px 4px #ff36b7,0 0 25px #ff36b7;
+  transform:translateY(70px) rotateX(90deg) scale(1.5);
+  filter:blur(15px);
+}
+
+.ch.show {
+  animation:letterIn 1s cubic-bezier(.2,.8,.2,1) forwards,
+            neonGlow 2s ease-in-out 1s infinite alternate;
+}
+
+@keyframes letterIn {
+  to {
+    opacity:1;
+    transform:none;
+    filter:blur(0);
+  }
+}
+
+@keyframes neonGlow {
+  from { text-shadow:3px 4px #ff36b7,0 0 15px #ff36b7; }
+  to { text-shadow:3px 4px #ff36b7,0 0 35px #fff,0 0 60px #ff36b7; }
+}
+
+.line {
+  width:0;
+  height:4px;
+  margin:auto;
+  background:linear-gradient(90deg,transparent,#fff,#ff36b7,#ffe66d,transparent);
+  box-shadow:0 0 15px #ff36b7;
+  transition:width 2s;
+}
+
+.line.show { width:min(75vw,650px); }
+
+.tag {
+  font-family:'Russo One',sans-serif;
+  font-size:clamp(13px,3.5vw,26px);
+  margin-top:22px;
+  color:#ffe66d;
+  letter-spacing:.25em;
+  text-shadow:0 0 15px #ff8b24;
+  opacity:0;
+  transition:2s;
+}
+
+.intro.show,.tag.show {
+  opacity:1;
+  transform:none;
+}
+
+/* CURTAINS */
+
+.cur {
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:51%;
+  z-index:6;
+  background:repeating-linear-gradient(
+    90deg,#380d46 0 28px,#6a1059 28px 46px,#3b0a43 46px 70px
+  );
+  transition:transform 2.6s cubic-bezier(.7,0,.2,1);
+  box-shadow:inset 0 0 40px #000;
+}
+
+#cl { left:0; }
+#cr { right:0; }
+
+#stage.open #cl { transform:translateX(-102%); }
+#stage.open #cr { transform:translateX(102%); }
+
+/* COUNTDOWN */
+
+#cd {
+  position:absolute;
+  inset:0;
+  z-index:8;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:rgba(12,3,27,.25);
+}
+
+#cd.show { display:flex; }
+
+#cd small {
+  font-size:13px;
+  letter-spacing:.4em;
+  margin-bottom:20px;
+  color:#ffe66d;
+}
+
+.rw {
+  position:relative;
+  width:min(55vw,250px);
+  aspect-ratio:1;
+}
+
+.rw svg {
+  width:100%;
+  height:100%;
+  transform:rotate(-90deg);
+}
+
+.rw circle {
+  fill:none;
+  stroke-width:4;
+}
+
+.rw .bg { stroke:rgba(255,255,255,.2); }
+
+.rw .fg {
+  stroke:#ff36b7;
+  stroke-linecap:round;
+  stroke-dasharray:628;
+  stroke-dashoffset:628;
+  filter:drop-shadow(0 0 10px #ff36b7);
+}
+
+.rw .fg.go { animation:ring 1s linear forwards; }
+
+@keyframes ring {
+  to { stroke-dashoffset:0; }
+}
+
+#cdn {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Russo One';
+  font-size:90px;
+  color:#ffe66d;
+  text-shadow:0 0 30px #ff36b7;
+}
+
+#cdn.pulse { animation:pulse .9s ease-out; }
+
+@keyframes pulse {
+  0% { transform:scale(1.7);opacity:0; }
+  100% { transform:scale(1);opacity:1; }
+}
+
+/* START BUTTON */
+
+#start {
+  position:absolute;
+  z-index:10;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:175px;
+  height:175px;
+  border-radius:50%;
+  border:3px solid #ffe66d;
+  background:linear-gradient(135deg,#ff36b7,#6713a5);
+  color:white;
+  font-family:'Orbitron';
+  font-weight:900;
+  letter-spacing:2px;
+  cursor:pointer;
+  box-shadow:0 0 30px #ff36b7,0 0 70px #8b21d1;
+  animation:buttonGlow 2s infinite;
+  transition:.6s;
+}
+
+#start.gone {
+  opacity:0;
+  transform:translate(-50%,-50%) scale(2);
+  pointer-events:none;
+}
+
+@keyframes buttonGlow {
+  50% { box-shadow:0 0 60px #ff36b7,0 0 100px #8b21d1; }
+}
+
+/* REPLAY */
+
+#re {
+  position:absolute;
+  z-index:9;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  border:1px solid #ff36b7;
+  padding:12px 25px;
+  color:#ffe66d;
+  background:#200a35;
+  font-family:'Orbitron';
+  letter-spacing:3px;
+  cursor:pointer;
+  opacity:0;
+  pointer-events:none;
+}
+
+#re.show { opacity:1;pointer-events:auto; }
+
+/* FIREWORKS */
+
+canvas {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:7;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+  .sun { top:13%;width:75vw; }
+  .palm { transform:scale(.7);transform-origin:bottom; }
+  .palm.right { transform:scaleX(-1) scale(.7); }
+  #content { margin-top:-10%; }
+  .name { font-size:clamp(2rem,10vw,4rem); }
+  #start { width:145px;height:145px;font-size:12px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stage">
+
+  <div class="sun"></div>
+
+  <div class="city">
+    <div class="building"></div>
+    <div class="building"></div>
+    <div class="building"></div>
+    <div class="building"></div>
+    <div class="building"></div>
+    <div class="building"></div>
+    <div class="building"></div>
+  </div>
+
+  <div class="road"></div>
+
+  <div class="palm left">
+    <div class="trunk"></div>
+    <div class="leaves">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <div class="palm right">
+    <div class="trunk"></div>
+    <div class="leaves">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <div id="rays"></div>
+  <div class="neon"></div>
+
+  <canvas id="fx"></canvas>
+
+  <div id="content">
+    <div class="intro" id="intro"></div>
+    <div class="name" id="name"></div>
+    <div class="line" id="line"></div>
+    <div class="tag" id="tag"></div>
+  </div>
+
+  <div class="cur" id="cl"></div>
+  <div class="cur" id="cr"></div>
+
+  <div id="cd">
+    <small>GRAND OPENING IN</small>
+    <div class="rw">
+      <svg viewBox="0 0 220 220">
+        <circle class="bg" cx="110" cy="110" r="100"/>
+        <circle class="fg" id="ring" cx="110" cy="110" r="100"/>
+      </svg>
+      <div id="cdn"></div>
+    </div>
+  </div>
+
+  <button id="start">TAP TO START</button>
+  <button id="re">↻ REPLAY</button>
+
+  <!-- YOUR MP3 SONG -->
+  <audio id="bgMusic" src="ino.mp3" preload="auto" loop></audio>
+
+</div>
+
+<script>
+
+/* =================================
+   CUSTOMIZE YOUR HOTEL HERE
+================================= */
+
+const CONFIG = {
+  name: 'Khao Pio Aish Karo',
+  intro: 'GRAND OPENING',
+  tagline: 'EAT • ENJOY • CELEBRATE',
+  countdown: 10,
+  sound: true,
+  musicVolume: 1
+};
+
+/* ================================= */
+
+const $ = id => document.getElementById(id);
+
+const stage = $('stage');
+const cv = $('fx');
+const ctx = cv.getContext('2d');
+
+let parts = [];
+let timers = [];
+let ac = null;
+
+const COLORS = [
+  '#ff36b7',
+  '#ffe66d',
+  '#ff8b24',
+  '#ffffff',
+  '#8e44ff',
+  '#00ffe1'
+];
+
+const later = (fn,time) => {
+  timers.push(setTimeout(fn,time));
+};
+
+/* CANVAS SIZE */
+
+function size() {
+  const r = cv.getBoundingClientRect();
+  const d = window.devicePixelRatio || 1;
+  cv.width = r.width*d;
+  cv.height = r.height*d;
+  ctx.setTransform(d,0,0,d,0,0);
+}
+
+window.addEventListener('resize',size);
+size();
+
+/* SOUND EFFECTS */
+
+function tone(f,d,v,t0) {
+  if(!CONFIG.sound || !ac) return;
+
+  try {
+    const o = ac.createOscillator();
+    const g = ac.createGain();
+    const t = ac.currentTime+(t0||0);
+
+    o.type='sine';
+    o.frequency.value=f;
+
+    g.gain.setValueAtTime(v||.15,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+d);
+
+    o.connect(g);
+    g.connect(ac.destination);
+
+    o.start(t);
+    o.stop(t+d);
+  } catch(e) {}
+}
+
+function chime() {
+  [523,659,784,1046,1318].forEach((f,i)=>{
+    tone(f,1.6,.12,i*.12);
+  });
+}
+
+/* BACKGROUND MUSIC */
+
+function playMusic() {
+  const music = $('bgMusic');
+
+  music.volume = CONFIG.musicVolume;
+
+  music.play().catch(error=>{
+    console.log('Music could not start:',error);
+  });
+}
+
+/* FIREWORKS */
+
+function burst(n,x,y) {
+  const c = COLORS[Math.floor(Math.random()*COLORS.length)];
+
+  for(let i=0;i<n;i++) {
+    const a=Math.random()*6.283;
+    const s=Math.random()*6+1.5;
+
+    parts.push({
+      x,y,
+      vx:Math.cos(a)*s,
+      vy:Math.sin(a)*s-1,
+      life:1,
+      r:Math.random()*2.5+1,
+      c
+    });
+  }
+}
+
+function fireworks() {
+  const w=cv.clientWidth;
+  const h=cv.clientHeight;
+
+  for(let i=0;i<9;i++) {
+    later(()=>{
+      burst(
+        85,
+        w*(.15+Math.random()*.7),
+        h*(.15+Math.random()*.45)
+      );
+
+      tone(180+Math.random()*120,.25,.05);
+    },i*450);
+  }
+}
+
+/* PARTICLE ANIMATION */
+
+function loop() {
+  const w=cv.clientWidth;
+  const h=cv.clientHeight;
+
+  ctx.clearRect(0,0,w,h);
+
+  if(stage.classList.contains('on') && Math.random()<.3) {
+    parts.push({
+      x:Math.random()*w,
+      y:h+5,
+      vx:(Math.random()-.5)*.4,
+      vy:-Math.random()*1.2-.3,
+      life:1,
+      r:Math.random()*1.6+.4,
+      c:'#ffe66d',
+      slow:1
+    });
+  }
+
+  parts=parts.filter(p=>p.life>0);
+
+  for(const p of parts) {
+    p.x+=p.vx;
+    p.y+=p.vy;
+
+    if(!p.slow) {
+      p.vy+=.06;
+      p.vx*=.985;
+    }
+
+    p.life-=p.slow?.004:.011;
+
+    ctx.globalAlpha=Math.max(p.life,0);
+    ctx.fillStyle=p.c;
+    ctx.shadowColor=p.c;
+    ctx.shadowBlur=12;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,6.283);
+    ctx.fill();
+  }
+
+  ctx.globalAlpha=1;
+  requestAnimationFrame(loop);
+}
+
+loop();
+
+/* COUNTDOWN */
+
+function tick(k) {
+  const n=$('cdn');
+  const r=$('ring');
+
+  n.textContent=k;
+
+  n.classList.remove('pulse');
+  r.classList.remove('go');
+
+  void n.offsetWidth;
+
+  n.classList.add('pulse');
+  r.classList.add('go');
+
+  tone(k<=3?880:660,.15,.14);
+}
+
+/* MAIN ANIMATION */
+
+function play() {
+
+  /* Enable audio */
+  if(!ac && CONFIG.sound) {
+    try {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+    } catch(e) {}
+  }
+
+  if(ac && ac.state==='suspended') {
+    ac.resume();
+  }
+
+  /* Restart MP3 */
+  const music=$('bgMusic');
+  music.currentTime=0;
+  playMusic();
+
+  /* Reset previous animation */
+  timers.forEach(clearTimeout);
+  timers=[];
+  parts=[];
+
+  stage.className='';
+
+  $('cd').classList.remove('show');
+  $('re').classList.remove('show');
+
+  $('start').classList.add('gone');
+
+  /* HOTEL NAME LETTER ANIMATION */
+
+  const box=$('name');
+  box.innerHTML='';
+
+  CONFIG.name.split(' ').forEach(wd=>{
+    const s=document.createElement('span');
+    s.className='word';
+
+    [...wd].forEach(c=>{
+      const e=document.createElement('span');
+      e.className='ch';
+      e.textContent=c;
+      s.appendChild(e);
+    });
+
+    box.appendChild(s);
+  });
+
+  $('intro').textContent=CONFIG.intro;
+  $('tag').textContent=CONFIG.tagline;
+
+  ['intro','line','tag'].forEach(i=>{
+    $(i).classList.remove('show');
+  });
+
+  void stage.offsetWidth;
+
+  /* COUNTDOWN */
+
+  const N=Math.max(0,CONFIG.countdown|0);
+  const D=N>0?N*1000+500:300;
+
+  if(N>0) {
+    $('cd').classList.add('show');
+    tick(N);
+
+    for(let i=1;i<=N;i++) {
+      later(()=>{
+        if(i<N) tick(N-i);
+        else $('cd').classList.remove('show');
+      },i*1000);
+    }
+  }
+
+  /* OPEN CURTAINS */
+
+  later(()=>{
+    stage.classList.add('open');
+  },D);
+
+  /* NEON LIGHTS */
+
+  later(()=>{
+    stage.classList.add('on');
+  },D+1000);
+
+  /* INTRO */
+
+  later(()=>{
+    $('intro').classList.add('show');
+  },D+1900);
+
+  /* LETTER BY LETTER */
+
+  const chs=[...box.querySelectorAll('.ch')];
+
+  chs.forEach((c,i)=>{
+    later(()=>{
+      c.classList.add('show');
+      tone(1000+i*40,.2,.04);
+    },D+2700+i*130);
+  });
+
+  const end=D+2700+chs.length*130+600;
+
+  /* GRAND REVEAL */
+
+  later(()=>{
+    chime();
+
+    burst(
+      180,
+      box.getBoundingClientRect().left+box.offsetWidth/2,
+      box.getBoundingClientRect().top+box.offsetHeight/2
+    );
+
+    fireworks();
+
+  },end);
+
+  /* TAGLINE */
+
+  later(()=>{
+    $('line').classList.add('show');
+  },end+200);
+
+  later(()=>{
+    $('tag').classList.add('show');
+  },end+900);
+
+  /* REPLAY */
+
+  later(()=>{
+    $('re').classList.add('show');
+  },end+4500);
+
+}
+
+/* BUTTON EVENTS */
+
+$('start').addEventListener('click',play);
+$('re').addEventListener('click',play);
+
+</script>
+
+</body>
+</html>
